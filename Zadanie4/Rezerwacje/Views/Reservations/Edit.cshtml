@@ -1,0 +1,13 @@
+@model ReservationFormViewModel
+@{
+    ViewData["Title"] = "Edycja rezerwacji";
+}
+
+<h1>Edycja rezerwacji</h1>
+<p class="text-muted">Zmiana terminu wymaga ponownego zatwierdzenia przez administratora.</p>
+<partial name="_Form" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

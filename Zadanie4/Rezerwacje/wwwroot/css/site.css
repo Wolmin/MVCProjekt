@@ -1,0 +1,134 @@
+:root {
+  --main: #283618;
+  --accent: #bc6c25;
+  --accent-dark: #9c5518;
+  --bg: #fefae0;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: #222;
+  margin-bottom: 70px;
+}
+
+h1 {
+  color: var(--main);
+  font-size: 1.9rem;
+}
+
+.navbar-main {
+  background-color: var(--main);
+}
+
+.navbar-main .nav-link:hover {
+  color: #dda15e;
+}
+
+.footer-main {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  line-height: 50px;
+  background-color: var(--main);
+  color: #e9edc9;
+  font-size: 0.9rem;
+}
+
+.hero {
+  background: linear-gradient(120deg, var(--main), #606c38);
+  color: #fff;
+  border-radius: 0.75rem;
+  padding: 2.5rem 2rem;
+}
+
+.hero h1 {
+  color: #fff;
+}
+
+.service-card {
+  border: none;
+  border-top: 4px solid var(--accent);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+}
+
+.price {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-accent:hover, .btn-accent:focus {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #fff;
+}
+
+.table {
+  background-color: #fff;
+}
+
+.form-card {
+  background-color: #fff;
+  border-radius: 0.5rem;
+  max-width: 640px;
+  padding: 1.5rem;
+}
+
+.status-pending { background-color: #e9c46a; color: #000; }
+.status-approved { background-color: #2a9d8f; }
+.status-rejected { background-color: #e76f51; }
+.status-cancelled { background-color: #8d99ae; }
+
+.stat {
+  display: block;
+  background-color: #fff;
+  border-left: 4px solid var(--accent);
+  border-radius: 0.5rem;
+  color: #555;
+  height: 100%;
+  padding: 1rem;
+  text-decoration: none;
+}
+
+.stat span {
+  display: block;
+  color: var(--main);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.stat-link:hover {
+  background-color: #fff3e0;
+}
+
+.progress-bar {
+  background-color: #606c38;
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--main);
+}
+
+.nav-pills .nav-link {
+  color: var(--main);
+}
+
+@media (max-width: 576px) {
+  .hero { padding: 1.5rem 1rem; }
+  h1 { font-size: 1.5rem; }
+}

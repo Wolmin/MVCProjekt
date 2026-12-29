@@ -1,0 +1,11 @@
+@model ReservationFormViewModel
+@{
+    ViewData["Title"] = "Nowa rezerwacja";
+}
+
+<h1>Nowa rezerwacja</h1>
+<partial name="_Form" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

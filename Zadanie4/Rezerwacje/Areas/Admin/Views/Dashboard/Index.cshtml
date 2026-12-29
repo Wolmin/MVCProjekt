@@ -1,0 +1,43 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="mb-4">Dashboard</h1>
+
+<section class="row row-cols-2 row-cols-lg-5 g-3 mb-4">
+    <div class="col"><div class="stat"><span>@Model.ActiveReservations</span>aktywne rezerwacje</div></div>
+    <div class="col">
+        <a class="stat stat-link" asp-controller="Reservations" asp-action="Index" asp-route-status="Pending">
+            <span>@Model.PendingReservations</span>do zatwierdzenia
+        </a>
+    </div>
+    <div class="col"><div class="stat"><span>@Model.UpcomingSlots</span>nadchodzące terminy</div></div>
+    <div class="col"><div class="stat"><span>@Model.UsersCount</span>użytkownicy</div></div>
+    <div class="col"><div class="stat"><span>@Model.Revenue.ToString("0") zł</span>przychód (zatwierdzone)</div></div>
+</section>
+
+<section>
+    <h2 class="h4">Obłożenie warsztatów</h2>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Warsztat</th><th>Terminy</th><th>Rezerwacje</th><th class="w-50">Obłożenie</th></tr></thead>
+            <tbody>
+                @foreach (var s in Model.Services)
+                {
+                    var percent = s.Capacity == 0 ? 0 : s.Active * 100 / s.Capacity;
+                    <tr>
+                        <td>@s.Name</td>
+                        <td>@s.Slots</td>
+                        <td>@s.Active / @s.Capacity</td>
+                        <td>
+                            <div class="progress" role="progressbar" aria-valuenow="@percent" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" style="width: @percent%">@percent%</div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,46 @@
+@model Service
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<section class="mb-4">
+    <h1>@Model.Name</h1>
+    <p class="lead">@Model.Description</p>
+    <p><span class="price">@Model.Price.ToString("0.00") zł</span> · @Model.DurationMinutes min</p>
+</section>
+
+<section>
+    <h2 class="h4">Najbliższe terminy</h2>
+    @if (Model.TimeSlots.Count == 0)
+    {
+        <p class="text-muted">Brak zaplanowanych terminów.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Termin</th><th>Wolne miejsca</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var slot in Model.TimeSlots)
+                    {
+                        <tr>
+                            <td>@slot.Start.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@slot.FreePlaces / @slot.Capacity</td>
+                            <td class="text-end">
+                                @if (slot.FreePlaces > 0)
+                                {
+                                    <a class="btn btn-sm btn-accent" asp-controller="Reservations" asp-action="Create" asp-route-serviceId="@Model.Id">Zarezerwuj</a>
+                                }
+                                else
+                                {
+                                    <span class="badge text-bg-secondary">Brak miejsc</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    <a asp-action="Index">← Powrót do oferty</a>
+</section>

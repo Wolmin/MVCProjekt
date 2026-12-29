@@ -1,0 +1,16 @@
+@model List<Service>
+@{
+    ViewData["Title"] = "Oferta";
+}
+
+<section class="hero mb-4">
+    <h1>Warsztaty — zarezerwuj miejsce</h1>
+    <p class="lead mb-0">Wybierz warsztat, sprawdź wolne terminy i zarezerwuj miejsce online.</p>
+</section>
+
+<section class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @foreach (var service in Model)
+    {
+        <partial name="_ServiceCard" model="service" />
+    }
+</section>

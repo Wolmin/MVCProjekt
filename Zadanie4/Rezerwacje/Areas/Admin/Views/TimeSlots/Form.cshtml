@@ -1,0 +1,35 @@
+@model TimeSlot
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Nowy termin" : "Edycja terminu";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="Save" method="post" class="form-card">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="ServiceId" class="form-label"></label>
+        <select asp-for="ServiceId" asp-items="ViewBag.Services" class="form-select">
+            <option value="">-- wybierz warsztat --</option>
+        </select>
+        <span asp-validation-for="ServiceId" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-sm-6 mb-3">
+            <label asp-for="Start" class="form-label"></label>
+            <input asp-for="Start" class="form-control" data-future />
+            <span asp-validation-for="Start" class="text-danger"></span>
+        </div>
+        <div class="col-sm-6 mb-3">
+            <label asp-for="Capacity" class="form-label"></label>
+            <input asp-for="Capacity" type="number" min="1" max="100" class="form-control" />
+            <span asp-validation-for="Capacity" class="text-danger"></span>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-accent">Zapisz</button>
+    <a class="btn btn-secondary" asp-action="Index">Anuluj</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

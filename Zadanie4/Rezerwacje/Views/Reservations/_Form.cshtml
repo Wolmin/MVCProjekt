@@ -1,0 +1,31 @@
+@model ReservationFormViewModel
+
+<form method="post" class="form-card">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="ServiceId" class="form-label"></label>
+        <select asp-for="ServiceId" asp-items="Model.Services" class="form-select">
+            <option value="">-- wybierz warsztat --</option>
+        </select>
+        <span asp-validation-for="ServiceId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TimeSlotId" class="form-label"></label>
+        <select asp-for="TimeSlotId" class="form-select" data-reservation="@(Model.Id > 0 ? Model.Id : null)">
+            <option value="">-- wybierz termin --</option>
+            @foreach (var slot in Model.Slots)
+            {
+                <option value="@slot.Id" selected="@(slot.Id == Model.TimeSlotId)">@slot.Start (wolne miejsca: @slot.Free)</option>
+            }
+        </select>
+        <div id="noSlots" class="form-text text-danger" hidden="@(Model.ServiceId == 0 || Model.Slots.Count > 0)">Brak wolnych terminów dla tego warsztatu.</div>
+        <span asp-validation-for="TimeSlotId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control" rows="3" maxlength="500" data-counter></textarea>
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-accent">Zapisz</button>
+    <a class="btn btn-secondary" asp-action="Index">Anuluj</a>
+</form>
